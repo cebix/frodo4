@@ -1,0 +1,5 @@
+/src/
+/pkg/
+/frodo4-git/
+*.pkg.tar*
+*.log

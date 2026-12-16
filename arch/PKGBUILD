@@ -1,0 +1,33 @@
+# Maintainer: Erik Martino <erik.martino@gmail.com>
+
+pkgname=frodo4-git
+_pkgname=frodo4
+pkgver=4.5.r6.g59f096d
+pkgrel=1
+pkgdesc='Commodore 64 emulator with a focus on cycle-exact emulation'
+arch=('x86_64' 'aarch64')
+url='https://frodo.cebix.net'
+license=('GPL-2.0-or-later')
+depends=('sdl2' 'gtk3' 'hicolor-icon-theme')
+makedepends=('git' 'autoconf' 'automake' 'pkgconf')
+provides=('frodo4' 'frodo')
+conflicts=('frodo4' 'frodo')
+source=("$pkgname::git+https://github.com/cebix/frodo4.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/$pkgname"
+  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+  cd "$srcdir/$pkgname"
+  ./autogen.sh --prefix=/usr
+  make
+}
+
+package() {
+  cd "$srcdir/$pkgname"
+  make DESTDIR="$pkgdir" install
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}
